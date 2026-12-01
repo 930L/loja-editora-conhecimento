@@ -1,0 +1,463 @@
+/* =========================================
+   Loja - Editora do Conhecimento
+   ========================================= */
+
+/* ---------- Variáveis de cor ---------- */
+:root {
+    --roxo:        #3d2c5e;
+    --roxo-escuro: #2a1e42;
+    --dourado:     #c9a24d;
+    --fundo:       #f7f4ef;
+    --branco:      #ffffff;
+    --texto:       #2d2d2d;
+    --cinza:       #777777;
+    --borda:       #e2ddd3;
+    --verde:       #2e7d4f;
+    --vermelho:    #b3362b;
+}
+
+/* ---------- Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--roxo);
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: var(--roxo-escuro);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+    background: var(--roxo);
+}
+
+.topo .container {
+    padding: 18px 0;
+}
+
+.topo-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    color: var(--branco);
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--dourado);
+}
+
+.topo nav a {
+    color: var(--branco);
+    text-decoration: none;
+    margin-left: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.topo nav a:hover {
+    color: var(--dourado);
+}
+
+.topo-admin {
+    background: var(--roxo-escuro);
+}
+
+/* ---------- Banner ---------- */
+.banner {
+    background: var(--branco);
+    border-left: 5px solid var(--dourado);
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.banner h1 {
+    margin-bottom: 8px;
+}
+
+.banner p {
+    color: var(--cinza);
+}
+
+/* ---------- Filtros / busca ---------- */
+.filtros {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filtros input,
+.filtros select {
+    padding: 10px;
+    border: 1px solid var(--borda);
+    font-size: 1rem;
+    flex: 1;
+    min-width: 180px;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+    display: inline-block;
+    background: var(--roxo);
+    color: var(--branco);
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-family: Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.botao:hover {
+    background: var(--dourado);
+    color: var(--roxo-escuro);
+}
+
+.botao.secundario {
+    background: var(--cinza);
+}
+
+.botao.perigo {
+    background: var(--vermelho);
+}
+
+.botao.pequeno {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+/* ---------- Grade de produtos ---------- */
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card img,
+.sem-imagem {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.card a {
+    text-decoration: none;
+}
+
+.sem-imagem {
+    background: var(--borda);
+    color: var(--cinza);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card h3 {
+    font-size: 1.05rem;
+    flex: 1;
+}
+
+.preco {
+    color: var(--verde);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.preco.grande {
+    font-size: 1.8rem;
+    margin: 15px 0;
+}
+
+.esgotado {
+    color: var(--vermelho);
+    font-weight: bold;
+}
+
+.estoque {
+    color: var(--cinza);
+    margin: 10px 0;
+}
+
+/* ---------- Página do produto ---------- */
+.detalhe {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    background: var(--branco);
+    padding: 30px;
+}
+
+.detalhe img {
+    width: 100%;
+}
+
+.detalhe p {
+    margin-bottom: 10px;
+}
+
+.sem-imagem.grande {
+    height: 400px;
+}
+
+/* ---------- Tabelas ---------- */
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--branco);
+    margin-bottom: 20px;
+}
+
+.tabela th,
+.tabela td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela th {
+    background: var(--roxo);
+    color: var(--branco);
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+}
+
+.linha-total td {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.qtd {
+    width: 70px;
+    padding: 5px;
+}
+
+.miniatura {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+}
+
+.miniatura.grande {
+    width: 120px;
+    height: 170px;
+}
+
+.acoes-tabela {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.botao.pequeno {
+    line-height: 1.4;
+}
+
+.acoes {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.link-perigo,
+.texto-perigo {
+    color: var(--vermelho);
+    font-weight: bold;
+}
+
+/* ---------- Formulários ---------- */
+.formulario {
+    background: var(--branco);
+    padding: 30px;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    padding: 10px;
+    border: 1px solid var(--borda);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.formulario .linha {
+    display: flex;
+    gap: 15px;
+}
+
+.formulario .linha label {
+    flex: 1;
+}
+
+/* ---------- Mensagens ---------- */
+.mensagem {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.mensagem.ok {
+    background: #e3f2e8;
+    color: var(--verde);
+}
+
+.mensagem.erro {
+    background: #fbe7e5;
+    color: var(--vermelho);
+}
+
+.aviso {
+    color: var(--cinza);
+    padding: 20px 0;
+}
+
+/* ---------- Caixas ---------- */
+.caixa {
+    background: var(--branco);
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--borda);
+}
+
+.caixa.sucesso {
+    border-left: 5px solid var(--verde);
+    text-align: center;
+}
+
+.caixa.sucesso p {
+    margin-bottom: 15px;
+}
+
+/* ---------- Admin: títulos e pedidos ---------- */
+.titulo-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.titulo-pagina h1 {
+    margin: 0;
+}
+
+.pedido-topo,
+.pedido-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pedido ul {
+    margin: 15px 0 15px 20px;
+}
+
+.form-status {
+    display: flex;
+    gap: 8px;
+}
+
+.form-status select {
+    padding: 5px;
+}
+
+/* ---------- Login ---------- */
+.pagina-login {
+    background: var(--roxo);
+    justify-content: center;
+    align-items: center;
+}
+
+.caixa-login {
+    width: 90%;
+    max-width: 380px;
+}
+
+.caixa-login h1 {
+    margin-bottom: 0;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    background: var(--roxo-escuro);
+    color: var(--branco);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+    .detalhe {
+        grid-template-columns: 1fr;
+    }
+
+    .topo nav a {
+        margin: 0 15px 0 0;
+    }
+
+    .formulario .linha {
+        flex-direction: column;
+    }
+
+    .tabela {
+        font-size: 0.85rem;
+    }
+}
